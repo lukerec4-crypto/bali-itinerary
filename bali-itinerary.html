@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bali Trip Itinerary — Melbourne to Denpasar</title>
+  <style>
+    :root {
+      --teal-dark: #0A5C60;
+      --teal: #0F7B82;
+      --teal-light: #E6F4F4;
+      --coral: #E06A4E;
+      --coral-soft: #FDF0EC;
+      --sand-bg: #FAF5EE;
+      --sand-card: #FFFFFF;
+      --sand-border: #EADFD2;
+      --sand-muted: #F3EAE0;
+      --ink: #1D2A2E;
+      --ink-muted: #586A70;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(10, 92, 96, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #F5ECE1 0%, var(--sand-bg) 40%, #F7EFE6 100%);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 20px 14px 44px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 62%, #199499 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px 26px;
+      box-shadow: 0 14px 34px rgba(10, 92, 96, 0.22);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -50px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(224, 106, 78, 0.45) 0%, rgba(224, 106, 78, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -80px;
+      left: -40px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+    }
+
+    .pill-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-route {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--sand-card);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-badge.coral {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    /* Flights */
+    .flight-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flight-card {
+      background: var(--sand-bg);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .flight-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .flight-leg {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-dark);
+      background: var(--teal-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .flight-date {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .flight-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .airport-block.right {
+      text-align: right;
+    }
+
+    .time {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .code {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+
+    .city {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .flight-path {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 96px;
+    }
+
+    .duration {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .path-line {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--coral) 100%);
+      border-radius: 2px;
+      margin-bottom: 5px;
+    }
+
+    .path-line::before,
+    .path-line::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .path-line::before {
+      left: 0;
+      background: var(--teal);
+    }
+
+    .path-line::after {
+      right: 0;
+      background: var(--coral);
+    }
+
+    .direct-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .flight-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--sand-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .flight-foot strong {
+      color: var(--ink);
+    }
+
+    /* Travellers */
+    .traveller-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .traveller-chip {
+      background: var(--sand-bg);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 13px 12px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #FFFFFF;
+      background: var(--teal);
+    }
+
+    .traveller-chip:nth-child(2) .avatar {
+      background: var(--coral);
+    }
+
+    .traveller-chip:nth-child(3) .avatar {
+      background: #D49A4E;
+    }
+
+    .traveller-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .traveller-role {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Price Breakdown */
+    .price-table {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .price-row .label {
+      color: var(--ink-muted);
+    }
+
+    .price-row .val {
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .price-total {
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 2px solid var(--sand-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .price-total .label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .price-total .val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .bag-alert {
+      background: var(--coral-soft);
+      border: 1px solid rgba(224, 106, 78, 0.35);
+      border-left: 4px solid var(--coral);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+    }
+
+    .bag-alert-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #B4442A;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bag-alert ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+      color: #4A2A22;
+    }
+
+    .bag-alert li::before {
+      content: "• ";
+      color: var(--coral);
+      font-weight: 700;
+    }
+
+    /* Other Deals */
+    .deal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deal-box {
+      background: var(--sand-bg);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .deal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .deal-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .deal-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: var(--teal-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .deal-details {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .deadline-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #B4442A;
+      background: var(--coral-soft);
+      border: 1px solid rgba(224, 106, 78, 0.3);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding-top: 4px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 12px 10px 32px;
+      }
+
+      .hero {
+        padding: 22px 18px 20px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+      }
+
+      .stat-box {
+        padding: 9px 8px;
+      }
+
+      .stat-value {
+        font-size: 13.5px;
+      }
+
+      .card {
+        padding: 18px 15px;
+      }
+
+      .time {
+        font-size: 19px;
+      }
+
+      .flight-path {
+        min-width: 74px;
+      }
+
+      .traveller-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .traveller-chip {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 12px;
+        padding: 11px 14px;
+      }
+
+      .avatar {
+        margin: 0;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .card, .hero {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill">Bali Trip Itinerary</span>
+        <span class="pill pill-coral">Virgin Australia</span>
+      </div>
+      <h1>Melbourne &rarr; Bali</h1>
+      <p class="hero-route">Melbourne (Tullamarine) to Bali (Denpasar) &middot; Direct Return</p>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">Trip Length</div>
+          <div class="stat-value">4 Nights</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Travellers</div>
+          <div class="stat-value">3 Adults</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Flights</div>
+          <div class="stat-value">$1,320 AUD</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FLIGHTS -->
+    <section class="card" aria-labelledby="flights-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="flights-heading">
+          <span class="icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            </svg>
+          </span>
+          Flight Schedule
+        </h2>
+      </div>
+
+      <div class="flight-list">
+        <!-- Outbound -->
+        <article class="flight-card">
+          <div class="flight-meta">
+            <span class="flight-leg">Outbound</span>
+            <span class="flight-date">Monday 4 January 2027</span>
+          </div>
+          <div class="flight-grid">
+            <div class="airport-block">
+              <div class="time">6:50 PM</div>
+              <div class="code">MEL</div>
+              <div class="city">Melbourne (Tullamarine)</div>
+            </div>
+            <div class="flight-path">
+              <span class="duration">2h 05m</span>
+              <span class="path-line"></span>
+              <span class="direct-tag">Direct</span>
+            </div>
+            <div class="airport-block right">
+              <div class="time">7:55 PM</div>
+              <div class="code">DPS</div>
+              <div class="city">Bali (Denpasar)</div>
+            </div>
+          </div>
+          <div class="flight-foot">
+            <span>Flight: <strong>Jetstar JQ446</strong></span>
+            <span>Economy Lite</span>
+          </div>
+        </article>
+
+        <!-- Return -->
+        <article class="flight-card">
+          <div class="flight-meta">
+            <span class="flight-leg">Return</span>
+            <span class="flight-date">Friday 8 January 2027</span>
+          </div>
+          <div class="flight-grid">
+            <div class="airport-block">
+              <div class="time">8:35 PM</div>
+              <div class="code">DPS</div>
+              <div class="city">Bali (Denpasar)</div>
+            </div>
+            <div class="flight-path">
+              <span class="duration">2h 15m</span>
+              <span class="path-line"></span>
+              <span class="direct-tag">Direct</span>
+            </div>
+            <div class="airport-block right">
+              <div class="time">11:50 PM</div>
+              <div class="code">MEL</div>
+              <div class="city">Melbourne (Tullamarine)</div>
+            </div>
+          </div>
+          <div class="flight-foot">
+            <span>Route: <strong>Direct Return</strong></span>
+            <span>Economy Lite</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRAVELLERS -->
+    <section class="card" aria-labelledby="travellers-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="travellers-heading">
+          <span class="icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          Travellers & Stay
+        </h2>
+        <span style="font-size: 13px; font-weight: 600; color: var(--ink-muted);">4–8 Jan 2027 (4 nights)</span>
+      </div>
+
+      <div class="traveller-grid">
+        <div class="traveller-chip">
+          <div class="avatar">L</div>
+          <div>
+            <div class="traveller-name">Luke</div>
+            <div class="traveller-role">Adult fare</div>
+          </div>
+        </div>
+        <div class="traveller-chip">
+          <div class="avatar">N</div>
+          <div>
+            <div class="traveller-name">Natalie</div>
+            <div class="traveller-role">Adult fare</div>
+          </div>
+        </div>
+        <div class="traveller-chip">
+          <div class="avatar">L</div>
+          <div>
+            <div class="traveller-name">Layla</div>
+            <div class="traveller-role">Age 15 &middot; Adult fare</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICE & BAGGAGE -->
+    <section class="card" aria-labelledby="price-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="price-heading">
+          <span class="icon-badge coral" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </span>
+          Price Breakdown
+        </h2>
+      </div>
+
+      <div class="price-table">
+        <div class="price-row">
+          <span class="label">Fare type</span>
+          <span class="val">Economy Lite (Return)</span>
+        </div>
+        <div class="price-row">
+          <span class="label">Price per person</span>
+          <span class="val">$440 AUD</span>
+        </div>
+        <div class="price-row">
+          <span class="label">Travellers</span>
+          <span class="val">3 &times; $440 AUD</span>
+        </div>
+        <div class="price-total">
+          <span class="label">Total for 3 (flights only)</span>
+          <span class="val">$1,320 AUD</span>
+        </div>
+      </div>
+
+      <div class="bag-alert" role="note">
+        <div class="bag-alert-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 20h12"/>
+            <rect x="6" y="7" width="12" height="13" rx="2"/>
+            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+          </svg>
+          Checked bags are extra
+        </div>
+        <ul>
+          <li><strong>Included:</strong> 7kg carry-on baggage only (Economy Lite).</li>
+          <li><strong>Checked 23kg bag (online):</strong> ~$50–$80 AUD.</li>
+          <li><strong>Checked 23kg bag (at airport):</strong> $120–$170 AUD.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ALTERNATIVE DATES & SALES -->
+    <section class="card" aria-labelledby="sales-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="sales-heading">
+          <span class="icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+          </span>
+          Other Fares & Boxing Day Sale
+        </h2>
+      </div>
+
+      <div class="deal-list">
+        <div class="deal-box">
+          <div class="deal-top">
+            <div class="deal-name">Virgin Australia Boxing Day Sale</div>
+            <div class="deal-price">From $459 return</div>
+          </div>
+          <div class="deal-details">
+            <span>Melbourne–Bali return fares including June 2027 dates (e.g. 2–16 June from $458).</span>
+            <span>Economy Lite — same baggage rules (7kg carry-on only, checked bags extra).</span>
+          </div>
+          <span class="deadline-tag">Sale closes midnight Tuesday 29 December 2026</span>
+        </div>
+
+        <div class="deal-box">
+          <div class="deal-top">
+            <div class="deal-name">June 2027 Jetstar Direct</div>
+            <div class="deal-price">~$321–$396 return</div>
+          </div>
+          <div class="deal-details">
+            <span>Direct Melbourne–Bali return fares for June 2027 travel.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      All prices in AUD &middot; Melbourne (MEL) &harr; Bali (DPS)
+    </footer>
+
+  </main>
+</body>
+</html>
